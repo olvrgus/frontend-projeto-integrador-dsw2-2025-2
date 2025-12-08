@@ -1,100 +1,91 @@
-import React from 'react'
-import NavBar from '../../components/NavBar'
+import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import NavBar from '../../components/NavBar';
 
-const DiscosShow = () => {
-    return (
-        <div>
-            <NavBar />
+// ListaDiscos
+const ListaDiscos = () => {
+    const [discos, setDiscos] = useState([]);
+    const [erro, setErro] = useState(null);
 
-            import React, {useState, useEffect} from 'react';
-            import {Link} from 'react-router-dom';
-
-const ListaMensagem = () => {
-    const [mensagens, setMensagens] = useState([]);
-            const [erro, setErro] = useState(null);
-
-    // Função para deletar
     const handleDelete = async (id) => {
         if (!confirm("Tem certeza que deseja excluir?")) return;
 
-            //const token = localStorage.getItem("token"); // Assumindo que guardou o token aqui
-
-            try {
+        try {
             const response = await fetch(`http://localhost:3000/api/discos/${id}`, {
                 method: "DELETE",
-            headers: {
-                //"Authorization": `Bearer ${token}`
-                }
+                headers: {}
             });
 
             if (response.ok) {
-                // Remove da tela sem recarregar a página
-                setMensagens(mensagens.filter(m => m.id !== id));
+                setDiscos(discos.filter(d => d.id !== id));
             } else {
                 alert("Erro ao excluir. Verifique se você tem permissão.");
             }
         } catch (error) {
-                console.error(error);
+            console.error(error);
             alert("Erro de conexão.");
         }
     };
 
-    // Função para carregar mensagens
     useEffect(() => {
-        const fetchMensagens = async () => {
-            //const token = localStorage.getItem("token");
+        const fetchDiscos = async () => {
             try {
-                const response = await fetch("http://localhost:3000/api/mensagens", {
-                headers: {
-                //"Authorization": `Bearer ${token}`
-                    }
+                const response = await fetch("http://localhost:3000/api/discos", {
+                    headers: {}
                 });
-            if(!response.ok) throw new Error("Erro ao buscar dados");
-            const data = await response.json();
-            setMensagens(data);
+                if(!response.ok) throw new Error("Erro ao buscar dados");
+                const data = await response.json();
+                setDiscos(data);
             } catch (err) {
                 setErro(err.message);
             }
         }
-            fetchMensagens();
+        fetchDiscos();
     }, []);
 
-            if (erro) return <div className="alert alert-danger">{erro}</div>;
+    if (erro) return <div className="alert alert-danger">{erro}</div>;
 
-            return (
-            <div className='row'>
-                {mensagens.map(mensagem =>
-                    <div className='col-lg-6 col-12 my-2' key={mensagem.id}>
-                        <div className="card text-center h-100">
-                            <div className="card-header d-flex justify-content-between">
-                                <span>De: {mensagem.Usuarios_id}</span>
-                                <span>Para: {mensagem.Usuarios_id_destinatario}</span>
-                            </div>
-                            <div className="card-body">
-                                <h5 className="card-title">ID: {mensagem.id}</h5>
-                                <p className="card-text text-start p-2 bg-light rounded">{mensagem.mensagem}</p>
-                                <div className="d-flex justify-content-center gap-2 mt-3">
-                                    <Link to={`/mensagens/edit/${mensagem.id}`} className='btn btn-primary'>
-                                        <i className="bi bi-pencil"></i> Editar
-                                    </Link>
-                                    <button onClick={() => handleDelete(mensagem.id)} className='btn btn-danger'>
-                                        <i className="bi bi-trash"></i> Excluir
-                                    </button>
-                                </div>
-                            </div>
-                            <div className="card-footer text-body-secondary">
-                                Enviado em: {new Date(mensagem.data_criacao || Date.now()).toLocaleDateString()}
+    return (
+        <div className='row'>
+            {discos.map(disco =>
+                <div className='col-lg-6 col-12 my-2' key={disco.id}>
+                    <div className="card text-center h-100">
+                        <div className="card-header d-flex justify-content-between">
+                            <span>De: {disco.Usuarios_id}</span>
+                            <span>Para: {disco.Usuarios_id_destinatario}</span>
+                        </div>
+                        <div className="card-body">
+                            <h5 className="card-title">ID: {disco.id}</h5>
+                            <p className="card-text text-start p-2 bg-light rounded">{disco.mensagem}</p>
+                            <div className="d-flex justify-content-center gap-2 mt-3">
+                                <Link to={`/discos/edit/${disco.id}`} className='btn btn-primary'>
+                                    <i className="bi bi-pencil"></i> Editar
+                                </Link>
+                                <button onClick={() => handleDelete(disco.id)} className='btn btn-danger'>
+                                    <i className="bi bi-trash"></i> Excluir
+                                </button>
                             </div>
                         </div>
+                        <div className="card-footer text-body-secondary">
+                            Enviado em: {new Date(disco.data_criacao || Date.now()).toLocaleDateString()}
+                        </div>
                     </div>
-                )}
-            </div>
-            )
-}
-
-            export default ListaMensagem
+                </div>
+            )}
         </div>
-    )
-}
+    );
+};
 
-export default DiscosShow
+// DiscosShow
+const DiscosShow = () => {
+    return (
+        <div>
+            <NavBar />
+            <div className="container my-4">
+                <ListaDiscos />
+            </div>
+        </div>
+    );
+};
+
+export default DiscosShow;

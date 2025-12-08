@@ -1,4 +1,5 @@
 .navbar-custom {
   background: linear-gradient(90deg, #2b7030, #2b7030, #2b7030);
   border-bottom: 2px solid #6fa173;
+  color: white;
 }
