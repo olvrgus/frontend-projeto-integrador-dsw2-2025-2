@@ -1,0 +1,64 @@
+/* Fundo com gradiente + brilho */
+.navbar-custom {
+  background: linear-gradient(90deg, #1d5120, #2b7030, #1d5120);
+  padding: 0.8rem 1rem;
+  border-bottom: 2px solid #50a35a;
+}
+
+/* Título estiloso */
+.brand-title {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #ffffff !important;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Links */
+.nav-link-custom {
+  color: #e6ffe8 !important;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: 0.2s;
+}
+
+.nav-link-custom:hover {
+  color: #9cf3a3 !important;
+  transform: translateY(-2px);
+}
+
+/* Link ativo com destaque */
+.nav-link-custom.active {
+  color: #ffffff !important;
+  border-bottom: 2px solid #7ce88a;
+  padding-bottom: 4px;
+}
+
+/* Botões */
+.btn-success {
+  background-color: #3fae48 !important;
+  border-color: #3fae48;
+  transition: 0.2s;
+}
+
+.btn-success:hover {
+  background-color: #2a8b33 !important;
+}
+
+.btn-outline-light {
+  border-width: 2px;
+}
+
+.btn-outline-light:hover {
+  background-color: #ffffff !important;
+  color: #2b7030 !important;
+}
+
+/* Mobile */
+.navbar-toggler {
+  border-color: #ffffff;
+}
+
+.navbar-toggler-icon {
+  filter: invert(1);
+}
